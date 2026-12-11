@@ -1,7 +1,7 @@
 ---
 title: CUDA code generation
 date: Dec 2026
-summary: Bolt can now generate optimized CUDA kernels for a 5-6x speedup!
+summary: Bolt can now generate optimized CUDA kernels for a 5-7x speedup!
 pr: https://github.com/willwng/bolt/pull/29
 ---
 
@@ -10,11 +10,11 @@ Inspired by the [NablaEngine](https://github.com/sailab-ai/NablaEngine), which g
 *This is, of course, an opt-in feature and we will continue to develop on Bolt's Warp implementation.*
 
 ## Why was the Nvidia Warp implementation holding us back? 
-A majority of the time spent in the RL training loops was spent on the simulation (up to 80%!). Even with a relatively large MLP policy, the simulation speed was the bottleneck. We would get the biggest bang-for-buck from optimizing the simulator.
+A majority of the time spent in typical RL training loops was spent on the simulation (up to 80%!). Even with a relatively large MLP policy, the simulation speed was the bottleneck. We would get the biggest bang-for-buck from optimizing the simulator.
 
 NVIDIA Warp makes it easy to write highly parallel code, but it doesn't give all the fine-level control over things like register usage, shared memory, and memory coalescing compared to hand-written CUDA. These optimizations often make the biggest difference between fast and blazingly fast GPU code. However, writing these optimizations is quite time-consuming and can lead to many bugs along the way.
 
-However, coding agents have become increasingly good at writing high-performance CUDA. Furthermore, *we already have a verifier* (i.e., the reference Warp implementation), so it becomes a much easier task to allow the coding agents to try out many performance optimizations. With a verified implementation, it's now worth seeing how much faster an optimized implementation could be.
+At the same time, coding agents have become increasingly good at writing high-performance CUDA. Furthermore, *we already have a verifier* (i.e., the reference Warp implementation), so it becomes a much easier task to allow the coding agents to try out many performance optimizations. With a verified implementation, it's now worth seeing how much faster an optimized implementation could be.
 
 
 ## How to use the new CUDA implementation
