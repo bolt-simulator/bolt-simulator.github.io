@@ -17,6 +17,16 @@ h1, h2, h3 { margin:0; }
 .gh-buttons a:hover { background:var(--text); color:#fff; }
 .gh-buttons a:hover img { filter:invert(1); }
 .gh-buttons img { width:18px; }
+.news { margin-top:32px; width:100%; }
+.news h2 { font-size:13px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+.news ul { list-style:none; margin:0; padding:0; border-top:1px solid #d5dfe9; }
+.news li { border-bottom:1px solid #d5dfe9; font-size:15px; line-height:1.5; }
+.news li > a, .news li:not(:has(a)) { display:grid; grid-template-columns:76px 1fr auto; gap:12px; padding:9px 8px; margin:0 -8px; }
+.news li > a { color:var(--text); text-decoration:none; border-radius:6px; transition:background .15s; }
+.news li > a:hover { background:rgba(255,255,255,.75); }
+.news .arr { color:var(--link); transition:transform .15s; }
+.news li > a:hover .arr { transform:translateX(3px); }
+.news time { font:500 13px/1.75 'JetBrains Mono', monospace; color:var(--muted); white-space:nowrap; }
 
 figure { margin:0; }
 .teaser video { width:100%; max-height:72vh; object-fit:cover; display:block; border-radius:14px; background:#000; box-shadow:0 1px 3px rgba(7,29,40,.12); }
@@ -58,6 +68,7 @@ main { padding-bottom:72px; }
   .hero { grid-template-columns:1fr; gap:28px; }
   .hero-left { align-items:center; text-align:center; }
   .gh-buttons { justify-content:center; }
+  .news { text-align:left; }
   .hero h1 { font-size:48px; }
   .hero h1 img { width:56px; }
   .blurb { font-size:17px; }
@@ -71,3 +82,46 @@ main { padding-bottom:72px; }
   .pdf { flex-direction:row; gap:8px; justify-content:flex-start; }
   .pdf svg { width:20px; height:24px; margin:0; }
 }
+
+/* Update pages (news/) */
+.post { max-width:760px; padding-top:40px; }
+.post-nav { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.back-arrow { display:inline-flex; align-items:center; gap:8px; color:var(--muted); text-decoration:none; font-size:15px; }
+.back-arrow .arr { font-size:18px; transition:transform .15s; }
+.back-arrow:hover { color:var(--link); }
+.back-arrow:hover .arr { transform:translateX(-3px); }
+.post .back { display:inline-flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font:800 20px 'JetBrains Mono', monospace; }
+.post .back img { width:28px; }
+.post .back:hover { color:var(--link); }
+.post header { margin:40px 0 28px; padding-bottom:22px; border-bottom:1px solid var(--line); }
+.post time { font:500 14px 'JetBrains Mono', monospace; color:var(--muted); }
+.post h1 { font-size:40px; font-weight:500; line-height:1.2; margin:6px 0 12px; }
+.post .lede { font-size:20px; color:var(--muted); margin:0; }
+.post .links { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; justify-content:flex-start; }
+.post h2 { font-size:24px; font-weight:500; margin:36px 0 10px; }
+.post p, .post ul { margin:0 0 14px; }
+.post li + li { margin-top:4px; }
+.post code { font:500 .85em 'JetBrains Mono', monospace; background:var(--box); padding:1px 5px; border-radius:4px; }
+.post pre code { background:none; padding:0; font-size:inherit; }
+.post figure { margin:24px 0; }
+.post article img, .post article video { max-width:100%; display:block; border-radius:8px; }
+.post figure img, .post figure video { width:100%; }
+.post table { border-collapse:collapse; margin:8px 0 20px; font-size:16px; font-variant-numeric:tabular-nums; }
+.post th, .post td { padding:6px 16px; border-bottom:1px solid var(--line); }
+.post th { font-weight:500; color:var(--muted); }
+.post th:first-child, .post td:first-child { padding-left:0; }
+.chart figcaption { font-style:italic; font-size:15px; color:var(--muted); margin-top:8px; }
+.chart svg { width:100%; height:auto; display:block; overflow:visible; }
+.chart .grid { stroke:var(--line); }
+.chart .tick { font:13px Roboto, sans-serif; fill:var(--muted); font-variant-numeric:tabular-nums; }
+.chart .axis { font:14px Roboto, sans-serif; fill:var(--muted); }
+.chart .label { font:500 15px Roboto, sans-serif; fill:var(--text); }
+.chart .line { fill:none; stroke-width:2; }
+.chart .line.warp { stroke:#257de0; }
+.chart .line.fused { stroke:#f47230; }
+.chart .pt.warp { fill:#257de0; }
+.chart .pt.fused { fill:#f47230; }
+.chart .pt circle:not(.hit) { stroke:#fff; stroke-width:2; }
+.chart .pt .hit { fill:transparent; stroke:none; }
+.chart .pt:hover circle:not(.hit) { r:6; }
+@media (max-width:800px) { .post h1 { font-size:32px; } }
