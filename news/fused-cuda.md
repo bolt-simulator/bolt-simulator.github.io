@@ -1,7 +1,7 @@
 ---
 title: CUDA code generation
 date: Dec 2026
-summary: Bolt can now generate optimized CUDA kernels for a 5-7x speedup!
+summary: Bolt can now generate optimized CUDA kernels for a 5x speedup!
 pr: https://github.com/willwng/bolt/pull/29
 ---
 
