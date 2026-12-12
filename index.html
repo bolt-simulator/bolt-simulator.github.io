@@ -1,99 +1,197 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bolt</title>
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=18">
-</head>
-<body>
-<main class="container">
-  <section class="landing">
-  <header class="hero">
-    <div class="hero-left">
-      <h1 class="wordmark"><img src="assets/logo.png" alt="">Bolt</h1>
-      <p class="blurb"><b>Bolt</b> is a GPU-accelerated simulator for <a href="https://opensim.stanford.edu" target="_blank">OpenSim</a> models, designed for reinforcement learning-based predictive simulation at scale.</p>
-      <div class="gh-buttons">
-        <a href="https://github.com/willwng/bolt" target="_blank"><img src="assets/github-mark.svg" alt="">Bolt</a>
-        <a href="https://github.com/willwng/msk_envs" target="_blank"><img src="assets/github-mark.svg" alt="">RL Environments</a>
-      </div>
-      <div class="news">
-        <h2>Latest updates</h2>
-        <ul id="news"></ul>
-      </div>
-    </div>
-    <figure class="teaser">
-      <video autoplay muted playsinline loop poster="assets/thumbnail.png"><source src="assets/zoomout.mp4?v=2" type="video/mp4"></video>
-      <figcaption class="caption">Muscle-driven sprinting policies trained in Bolt, each in under a day on a single GPU without any motion demonstrations.</figcaption>
-    </figure>
-  </header>
-  </section>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bolt</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@500;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=19" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="landing">
+        <header class="hero">
+          <div class="hero-left">
+            <h1 class="wordmark"><img src="assets/logo.png" alt="" />Bolt</h1>
+            <p class="blurb">
+              <b>Bolt</b> is a GPU-accelerated simulator for
+              <a href="https://opensim.stanford.edu" target="_blank">OpenSim</a>
+              models, designed for reinforcement learning-based predictive
+              simulation at scale.
+            </p>
+            <div class="gh-buttons">
+              <a href="https://github.com/willwng/bolt" target="_blank"
+                ><img src="assets/github-mark.svg" alt="" />Bolt</a
+              >
+              <a href="https://github.com/willwng/msk_envs" target="_blank"
+                ><img src="assets/github-mark.svg" alt="" />RL Environments</a
+              >
+            </div>
+            <div class="news">
+              <h2>Latest updates</h2>
+              <ul id="news"></ul>
+            </div>
+          </div>
+          <figure class="teaser">
+            <video
+              autoplay
+              muted
+              playsinline
+              loop
+              poster="assets/thumbnail.png"
+            >
+              <source src="assets/zoomout.mp4?v=2" type="video/mp4" />
+            </video>
+            <figcaption class="caption">
+              Muscle-driven sprinting policies trained in Bolt, each in under a
+              day on a single GPU without any motion demonstrations.
+            </figcaption>
+          </figure>
+        </header>
+      </section>
 
-  <section id="overview">
-    <h2>Overview</h2>
-    <div class="pair">
-      <div class="pair-text"><h3>Consistent with OpenSim</h3><p>Bolt natively supports OpenSim models without modification.</p>
-        <ul>
-          <li>Implements the same physics algorithms as Simbody</li>
-          <li>Simulates the OpenSim muscle dynamics (including elastic tendon)</li>
-          <li>Supports force-based contacts and constraints with error-controlled integration</li>
-        </ul>
-      </div>
-      <figure>
-        <video autoplay muted loop playsinline poster="assets/knee_poster.jpg?v=5"><source src="assets/knee.mp4?v=5" type="video/mp4"></video>
-        <figcaption class="caption">A full-body OpenSim model in Bolt, with muscle paths (blue) and wrapping surfaces (yellow).</figcaption>
-      </figure>
-    </div>
-    <div class="pair flip">
-      <div class="pair-text"><h3>High throughput</h3><p>Bolt enables massively parallel environments at hundreds-to-thousands of times real-time speed. </p>
-        <ul>
-          <li>Thousands of environments simulated in parallel on one GPU</li>
-          <li>Reinforcement learning policies train in under a day</li>
-        </ul>
-      </div>
-      <figure>
-        <video autoplay muted loop playsinline poster="assets/parallel_poster.jpg?v=2"><source src="assets/parallel.mp4?v=3" type="video/mp4"></video>
-        <figcaption class="caption">32,000 environments simulated in parallel on one GPU.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="demos">
-    <h2>Demos</h2>
-    <p>The following motions were generated <b>without any motion demonstrations</b>, using only a simple reward function: maximize speed without hyperextending joints. Diverse behavior is obtained via task-specific episode termination conditions.</p>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section id="paper">
-    <h2>Technical paper</h2>
-    <p>Please refer to our SIGGRAPH Asia paper for a description of Bolt and the RL training environments built on it.</p>
-    <div class="paper-box">
-      <div>
-        <div class="title">Learning Realistic Athletic Sprinting Without Demonstrations</div>
-        <div class="authors">
-          <a href="https://williamywang.com" target="_blank">William Wang</a>,
-          <a href="https://nmbl.stanford.edu/people/nick-bianco/" target="_blank">Nicholas Bianco</a>,
-          <a href="https://guytevet.github.io" target="_blank">Guy Tevet</a>,
-          <a href="https://nmbl.stanford.edu/people/jen-hicks/" target="_blank">Jennifer Hicks</a>,
-          <a href="https://tml.stanford.edu/#people" target="_blank">C. Karen Liu</a>,
-          <a href="https://profiles.stanford.edu/scott-delp" target="_blank">Scott Delp</a>,
-          <a href="https://graphics.stanford.edu/~kayvonf/" target="_blank">Kayvon Fatahalian</a>
+      <section id="overview">
+        <h2>Overview</h2>
+        <div class="pair">
+          <div class="pair-text">
+            <h3>Consistent with OpenSim</h3>
+            <p>Bolt natively supports OpenSim models without modification.</p>
+            <ul>
+              <li>Implements the same physics algorithms as Simbody</li>
+              <li>
+                Simulates the OpenSim muscle dynamics (including elastic tendon)
+              </li>
+              <li>
+                Supports force-based contacts and constraints with
+                error-controlled integration
+              </li>
+            </ul>
+          </div>
+          <figure>
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              poster="assets/knee_poster.jpg?v=5"
+            >
+              <source src="assets/knee.mp4?v=5" type="video/mp4" />
+            </video>
+            <figcaption class="caption">
+              A full-body OpenSim model in Bolt, with muscle paths (blue) and
+              wrapping surfaces (yellow).
+            </figcaption>
+          </figure>
         </div>
-        <div class="venue">SIGGRAPH Asia 2026</div>
-      </div>
-      <a class="pdf" href="https://arxiv.org/abs/2609.11083v1" target="_blank">
-        <svg viewBox="0 0 44 52" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2h24l12 12v36H4z"/><path d="M28 2v12h12"/><path d="M12 26h20M12 33h20M12 40h14"/></svg>
-        PDF
-      </a>
-    </div>
+        <div class="pair flip">
+          <div class="pair-text">
+            <h3>High throughput</h3>
+            <p>
+              Bolt enables massively parallel environments at
+              hundreds-to-thousands of times real-time speed.
+            </p>
+            <ul>
+              <li>
+                Thousands of environments simulated in parallel on one GPU
+              </li>
+              <li>Reinforcement learning policies train in under a day</li>
+            </ul>
+          </div>
+          <figure>
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              poster="assets/parallel_poster.jpg?v=2"
+            >
+              <source src="assets/parallel.mp4?v=3" type="video/mp4" />
+            </video>
+            <figcaption class="caption">
+              32,000 environments simulated in parallel on one GPU.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
-    <h3 class="sub-h">Citation</h3>
-<pre>@inproceedings{bolt2026,
+      <section id="demos">
+        <h2>Demos</h2>
+        <p>
+          The following motions were generated
+          <b>without any motion demonstrations</b>, using only a simple reward
+          function: maximize speed without hyperextending joints. Diverse
+          behavior is obtained via task-specific episode termination conditions.
+        </p>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <section id="paper">
+        <h2>Technical paper</h2>
+        <p>
+          Please refer to our SIGGRAPH Asia paper for a description of Bolt and
+          the RL training environments built on it.
+        </p>
+        <div class="paper-box">
+          <div>
+            <div class="title">
+              Learning Realistic Athletic Sprinting Without Demonstrations
+            </div>
+            <div class="authors">
+              <a href="https://williamywang.com" target="_blank">William Wang</a
+              >,
+              <a
+                href="https://nmbl.stanford.edu/people/nick-bianco/"
+                target="_blank"
+                >Nicholas Bianco</a
+              >,
+              <a href="https://guytevet.github.io" target="_blank">Guy Tevet</a
+              >,
+              <a
+                href="https://nmbl.stanford.edu/people/jen-hicks/"
+                target="_blank"
+                >Jennifer Hicks</a
+              >,
+              <a href="https://tml.stanford.edu/#people" target="_blank"
+                >C. Karen Liu</a
+              >,
+              <a href="https://profiles.stanford.edu/scott-delp" target="_blank"
+                >Scott Delp</a
+              >,
+              <a href="https://graphics.stanford.edu/~kayvonf/" target="_blank"
+                >Kayvon Fatahalian</a
+              >
+            </div>
+            <div class="venue">SIGGRAPH Asia 2026</div>
+          </div>
+          <a
+            class="pdf"
+            href="https://arxiv.org/abs/2609.11083v1"
+            target="_blank"
+          >
+            <svg
+              viewBox="0 0 44 52"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M4 2h24l12 12v36H4z" />
+              <path d="M28 2v12h12" />
+              <path d="M12 26h20M12 33h20M12 40h14" />
+            </svg>
+            PDF
+          </a>
+        </div>
+
+        <h3 class="sub-h">Citation</h3>
+        <pre>
+@inproceedings{bolt2026,
   author    = {William Wang and Nicholas Bianco and Guy Tevet and Jennifer Hicks
                and C. Karen Liu and Scott Delp and Kayvon Fatahalian},
   title     = {Learning Realistic Athletic Sprinting Without Demonstrations},
@@ -102,10 +200,11 @@
   publisher = {Association for Computing Machinery},
   doi       = {10.1145/3829340.3842159},
   location  = {Kuala Lumpur, Malaysia}
-}</pre>
-  </section>
-</main>
+}</pre
+        >
+      </section>
+    </main>
 
-<script src="main.js?v=8"></script>
-</body>
+    <script src="main.js?v=8"></script>
+  </body>
 </html>

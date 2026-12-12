@@ -1,38 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <!-- Renders a Markdown update: post.html?p=<name> shows news/<name>.md (front matter: title, date, summary, pr) -->
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bolt</title>
-<link rel="icon" type="image/x-icon" href="../favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=18">
-<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-</head>
-<body>
-<main class="container post">
-  <nav class="post-nav">
-    <a class="back-arrow" href="../"><span class="arr">←</span>Back to main page</a>
-    <a class="back" href="../"><img src="../assets/logo.png" alt="">Bolt</a>
-  </nav>
-  <article id="post"></article>
-</main>
-<script>
-(async () => {
-  const name = new URLSearchParams(location.search).get("p") || "";
-  const el = document.getElementById("post");
-  const res = /^[\w-]+$/.test(name) ? await fetch(`${name}.md`) : null;
-  if (!res || !res.ok) { el.innerHTML = "<p>Update not found.</p>"; return; }
-  const [, front, body] = (await res.text()).match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/) || [, "", ""];
-  const meta = Object.fromEntries(front.split("\n").map(l => l.match(/^(\w+):\s*(.*)$/)).filter(Boolean).map(m => [m[1], m[2]]));
-  document.title = `${meta.title} · Bolt`;
-  const pr = meta.pr ? `<div class="links gh-buttons"><a href="${meta.pr}" target="_blank"><img src="../assets/github-mark.svg" alt="">Pull request</a></div>` : "";
-  el.innerHTML = `<header><time>${meta.date || ""}</time><h1>${meta.title || ""}</h1>` +
-    (meta.summary ? `<p class="lede">${meta.summary}</p>` : "") + pr + `</header>` + marked.parse(body);
-})();
-</script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bolt</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@500;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css?v=19" />
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  </head>
+  <body>
+    <main class="container post">
+      <nav class="post-nav">
+        <a class="back-arrow" href="../"
+          ><span class="arr">←</span>Back to main page</a
+        >
+        <a class="back" href="../"
+          ><img src="../assets/logo.png" alt="" />Bolt</a
+        >
+      </nav>
+      <article id="post"></article>
+    </main>
+    <script>
+      (async () => {
+        const name = new URLSearchParams(location.search).get("p") || "";
+        const el = document.getElementById("post");
+        const res = /^[\w-]+$/.test(name) ? await fetch(`${name}.md`) : null;
+        if (!res || !res.ok) {
+          el.innerHTML = "<p>Update not found.</p>";
+          return;
+        }
+        const [, front, body] = (await res.text()).match(
+          /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/,
+        ) || [, "", ""];
+        const meta = Object.fromEntries(
+          front
+            .split("\n")
+            .map((l) => l.match(/^(\w+):\s*(.*)$/))
+            .filter(Boolean)
+            .map((m) => [m[1], m[2]]),
+        );
+        document.title = `${meta.title} · Bolt`;
+        const pr = meta.pr
+          ? `<div class="links gh-buttons"><a href="${meta.pr}" target="_blank"><img src="../assets/github-mark.svg" alt="">Pull request</a></div>`
+          : "";
+        el.innerHTML =
+          `<header><time>${meta.date || ""}</time><h1>${meta.title || ""}</h1>` +
+          (meta.summary ? `<p class="lede">${meta.summary}</p>` : "") +
+          pr +
+          `</header>` +
+          marked.parse(body);
+      })();
+    </script>
+  </body>
 </html>
