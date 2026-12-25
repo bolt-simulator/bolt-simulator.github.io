@@ -38,25 +38,25 @@ To handle adaptive integration, our solution is to record the size of each accep
 
 ## Example usage
 
-Say we'd like to train a policy to match the joint velocities in the next frame of a reference motion (`target_v`). For simplicity, we'll use the current joint velocities as observations and the muscle excitations as actions. 
+Say we'd like to train a policy to match the joint positions in the next frame of a reference motion (`target_q`). For simplicity, we'll use the current joint positions as observations and the muscle excitations as actions. 
 
 Here's how we'd normally advance the simulation by one RL timestep:
 
 ```python
 import bolt
-import torch
 
 dt = 1 / 100
 with torch.no_grad():
-    obs = bolt.joint_velocities(d)
-    action = policy(obs)
+    q = bolt.joint_positions(d)
+
+    action = policy(obs=q)
 
     bolt.muscle_excitations(d).copy_(action)
     bolt.increment_next_time(m, d, dt)
     bolt.step(m, d)
     bolt.check_integration(d)
 
-    reward = -(bolt.joint_velocities(d) - target_v).square().mean()
+    reward = -(q - target_q).square().mean()
 
 # Continue RL training
 ```
@@ -65,17 +65,15 @@ Here's what we would change to backpropagate through the same timestep: we pass 
 
 ```python
 import bolt.differentiable as dbolt
-import torch
 
 dt = 1 / 100
 sim = dbolt.Simulator(m, d.nworld)
 
 state = sim.state(d)
-obs = state.v
-action = policy(obs)
+action = policy(obs=state.q)
 
 state = sim.step(state, action, dt)
-reward = -(state.v - target_v).square().mean()
+reward = -(state.q - target_q).square().mean()
 
 optimizer.zero_grad()
 (-reward).backward()

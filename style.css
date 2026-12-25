@@ -481,12 +481,21 @@ main {
   font-style: italic;
 }
 .post pre .token.keyword {
-  color: #8435a0;
+  color: #b32050;
+}
+.post pre .token.receiver {
+  color: #075ba5;
 }
 .post pre .token.builtin,
-.post pre .token.function,
+.post pre .token.function {
+  color: #803fa1;
+}
 .post pre .token.class-name {
-  color: #005ba6;
+  color: #007569;
+}
+.post pre .token.attribute,
+.post pre .token.argument {
+  color: #a24708;
 }
 .post pre .token.number,
 .post pre .token.boolean {
