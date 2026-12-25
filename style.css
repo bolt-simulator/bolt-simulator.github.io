@@ -476,6 +476,28 @@ main {
   padding: 0;
   font-size: inherit;
 }
+.post pre .token.comment {
+  color: #586674;
+  font-style: italic;
+}
+.post pre .token.keyword {
+  color: #8435a0;
+}
+.post pre .token.builtin,
+.post pre .token.function,
+.post pre .token.class-name {
+  color: #005ba6;
+}
+.post pre .token.number,
+.post pre .token.boolean {
+  color: #a5430c;
+}
+.post pre .token.string {
+  color: #086b50;
+}
+.post pre .token.operator {
+  color: #9b294d;
+}
 .post figure {
   margin: 24px 0;
 }

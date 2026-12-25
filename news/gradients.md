@@ -1,0 +1,104 @@
+---
+title: Bolt meets gradients!
+date: Dec 2026
+summary: Just in time for the holidays, we've made Bolt's physics differentiable!
+pr: https://github.com/willwng/bolt/pull/30
+---
+
+We recently added support for providing gradients to PyTorch; this feature is available in both the Warp and CUDA implementations of Bolt.
+
+## Who needs gradients?
+
+Training reinforcement learning policies with first-order gradients has been shown to improve both convergence rates and asymptotic performance (see [SuperMimic](https://supermimic.github.io), [DiffNeuSim](https://diffneusim.neumove.org), [NablaMimic](https://sailab.ai/nablamimic/), [Short-Horizon Actor-Critic](https://arxiv.org/abs/2204.07137), and [Adaptive Horizon Actor-Critic](https://adaptive-horizon-actor-critic.github.io), to name a few).
+
+We've found gradient-based RL to be particularly performant for **motion imitation.** Here's a comparison of training a model to imitate a 2.5s clip of 5 m/s running: 
+
+<figure>
+<div style="display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,20px)">
+<img style="min-width:0;max-width:460px" src="../assets/imitation-samples.svg" alt="After 4.096 million transitions, SAPO scored 0.537, compared to 0.296 for PPO.">
+<div style="display:grid;gap:10px;font-size:clamp(11px,2vw,15px);font-weight:500;flex:none">
+<span style="display:flex;align-items:center;gap:7px;color:#6656ba"><svg width="28" height="10" aria-hidden="true"><path d="M0 5H28" stroke="currentColor" stroke-width="2.4" stroke-dasharray="9 3"/><circle cx="14" cy="5" r="3" fill="currentColor"/></svg>PPO</span>
+<span style="display:flex;align-items:center;gap:7px;color:#047973"><svg width="28" height="10" aria-hidden="true"><path d="M0 5H28" stroke="currentColor" stroke-width="2.4" stroke-dasharray="none"/><circle cx="14" cy="5" r="3" fill="currentColor"/></svg>SAPO</span>
+</div>
+</div>
+<figcaption style="font-size:14px;color:var(--muted);margin-top:12px">To compute the tracking score, we started the simulation from random possible starting frames and computed the mean reward for the rest of the clip. We then averaged these scores across all starts. For early terminations, we assigned a reward of zero to each remaining frame.</figcaption>
+</figure>
+
+Note that we haven't been able to use gradient-based RL to beat vanilla PPO on more "underspecified" tasks like the 100 m dash (yet!). *Perhaps the dense rewards from motion imitation provide more informative gradients?*  
+
+
+
+## Differentiating through adaptive integration
+
+A majority of physics simulators, especially many-world batch simulators, use a fixed-step integrator. This naturally keeps workloads balanced across worlds and allows us to know the number of substeps ahead of time.
+
+Bolt uses error-controlled integration, so the number of substeps can vary drastically between worlds depending on the current dynamics. This makes computing gradients across "RL timesteps" (the time between policy queries) trickier.
+
+To handle adaptive integration, our solution is to record the size of each accepted substep for each world during the forward pass. To save memory, we store the simulation state at each accepted substep and recompute the intermediate quantities as we replay the substeps in reverse order during the backward pass. We treat the substep sizes as constants and therefore don't need to differentiate through the error estimates or rejected trials.
+
+## Example usage
+
+Say we'd like to train a policy to match the joint velocities in the next frame of a reference motion (`target_v`). For simplicity, we'll use the current joint velocities as observations and the muscle excitations as actions. 
+
+Here's how we'd normally advance the simulation by one RL timestep:
+
+```python
+import bolt
+import torch
+
+dt = 1 / 100
+with torch.no_grad():
+    obs = bolt.joint_velocities(d)
+    action = policy(obs)
+
+    bolt.muscle_excitations(d).copy_(action)
+    bolt.increment_next_time(m, d, dt)
+    bolt.step(m, d)
+    bolt.check_integration(d)
+
+    reward = -(bolt.joint_velocities(d) - target_v).square().mean()
+
+# Continue RL training
+```
+
+Here's what we would change to backpropagate through the same timestep: we pass the action directly to `sim.step()`, which returns the updated state.
+
+```python
+import bolt.differentiable as dbolt
+import torch
+
+dt = 1 / 100
+sim = dbolt.Simulator(m, d.nworld)
+
+state = sim.state(d)
+obs = state.v
+action = policy(obs)
+
+state = sim.step(state, action, dt)
+reward = -(state.v - target_v).square().mean()
+
+optimizer.zero_grad()
+(-reward).backward()
+optimizer.step()
+```
+
+To train over multiple timesteps, we'd pass the returned `state` into the next call to `sim.step()` and accumulate the rewards before calling `backward()`. Bolt keeps track of the adaptive integrator's history in `state`.
+
+## Validation against finite differences
+
+To validate the analytical gradients, we compared them to central finite differences. The table below shows the relative error in the directional derivatives (the L2 norm of the difference divided by the L2 norm of the finite difference estimates).
+
+<div style="width: fit-content; max-width: 100%; margin-inline: auto; overflow-x: auto;">
+
+| Perturbed value | Warp | CUDA |
+| :--- | ---: | ---: |
+| Initial joint positions | 0.0119% | 0.0144% |
+| Initial joint velocities | 0.0049% | 0.0065% |
+| Joint torques | 0.0090% | 0.0365% |
+| Muscle excitations without ground contact | 0.347% | 0.447% |
+| Muscle excitations with ground contact | 0.126% | 0.498% |
+| Joint torques (adaptive Euler) | 0.0025% | 0.0034% |
+| Motor commands (adaptive Euler) | 0.0083% | 0.0044% |
+| Muscle excitations (adaptive Euler) | 0.223% | 0.200% |
+
+</div>

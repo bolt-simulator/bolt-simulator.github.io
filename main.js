@@ -3,6 +3,11 @@
 const news = [
   [
     "Dec 2026",
+    "Bolt meets gradients!",
+    "news/post.html?p=gradients",
+  ],
+  [
+    "Dec 2026",
     "Bolt can now generate optimized CUDA code for a huge speedup.",
     "news/post.html?p=fused-cuda",
   ],

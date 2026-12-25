@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 358 235" font-family="Roboto,Arial,sans-serif" font-size="13" fill="#4a5862">
+<text transform="translate(14 101) rotate(-90)" text-anchor="middle">Tracking score</text>
+<path d="M55 191H345" stroke="#e1e4e8"/><text x="46" y="195" text-anchor="end">0.1</text>
+<path d="M55 155H345" stroke="#e1e4e8"/><text x="46" y="159" text-anchor="end">0.2</text>
+<path d="M55 119H345" stroke="#e1e4e8"/><text x="46" y="123" text-anchor="end">0.3</text>
+<path d="M55 83H345" stroke="#e1e4e8"/><text x="46" y="87" text-anchor="end">0.4</text>
+<path d="M55 47H345" stroke="#e1e4e8"/><text x="46" y="51" text-anchor="end">0.5</text>
+<path d="M55 11H345" stroke="#e1e4e8"/><text x="46" y="15" text-anchor="end">0.6</text>
+<text x="55.00" y="209" text-anchor="middle">0</text>
+<text x="196.60" y="209" text-anchor="middle">2</text>
+<text x="338.20" y="209" text-anchor="middle">4</text>
+<text x="200" y="230" text-anchor="middle">Transitions (millions)</text>
+<path d="M55.00 167.70v0.04m-3 0h6m-6 -0.04h6" stroke="#6656ba" stroke-width="1.5"/><circle cx="55.00" cy="167.72" r="3.2" fill="#6656ba"/>
+<path d="M127.50 152.85v4.12m-3 0h6m-6 -4.12h6" stroke="#6656ba" stroke-width="1.5"/><circle cx="127.50" cy="154.91" r="3.2" fill="#6656ba"/>
+<path d="M200.00 132.45v2.82m-3 0h6m-6 -2.82h6" stroke="#6656ba" stroke-width="1.5"/><circle cx="200.00" cy="133.85" r="3.2" fill="#6656ba"/>
+<path d="M272.50 122.28v7.29m-3 0h6m-6 -7.29h6" stroke="#6656ba" stroke-width="1.5"/><circle cx="272.50" cy="125.92" r="3.2" fill="#6656ba"/>
+<path d="M345.00 117.26v6.30m-3 0h6m-6 -6.30h6" stroke="#6656ba" stroke-width="1.5"/><circle cx="345.00" cy="120.41" r="3.2" fill="#6656ba"/>
+<polyline points="55.00,167.72 127.50,154.91 200.00,133.85 272.50,125.92 345.00,120.41" stroke="#6656ba" stroke-width="2.4" stroke-dasharray="9 3" fill="none"/>
+<path d="M55.00 168.59v0.00m-3 0h6m-6 -0.00h6" stroke="#047973" stroke-width="1.5"/><circle cx="55.00" cy="168.59" r="3.2" fill="#047973"/>
+<path d="M127.50 124.62v7.46m-3 0h6m-6 -7.46h6" stroke="#047973" stroke-width="1.5"/><circle cx="127.50" cy="128.35" r="3.2" fill="#047973"/>
+<path d="M200.00 76.99v9.40m-3 0h6m-6 -9.40h6" stroke="#047973" stroke-width="1.5"/><circle cx="200.00" cy="81.69" r="3.2" fill="#047973"/>
+<path d="M272.50 50.96v13.94m-3 0h6m-6 -13.94h6" stroke="#047973" stroke-width="1.5"/><circle cx="272.50" cy="57.93" r="3.2" fill="#047973"/>
+<path d="M345.00 22.78v22.00m-3 0h6m-6 -22.00h6" stroke="#047973" stroke-width="1.5"/><circle cx="345.00" cy="33.78" r="3.2" fill="#047973"/>
+<polyline points="55.00,168.59 127.50,128.35 200.00,81.69 272.50,57.93 345.00,33.78" stroke="#047973" stroke-width="2.4" stroke-dasharray="none" fill="none"/>
+</svg>
