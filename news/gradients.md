@@ -61,7 +61,7 @@ with torch.no_grad():
 # Continue RL training
 ```
 
-Here's what we would change to backpropagate through the same timestep: we pass the action directly to `sim.step()`, which returns the updated state.
+Here's what we would change to backpropagate through the same timestep: we would use the new API to build a `Simulator` object and pass the action directly to `Simulator.step()`, which returns the updated state.
 
 ```python
 import bolt.differentiable as dbolt
