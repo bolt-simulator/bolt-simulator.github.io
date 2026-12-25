@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@500;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../style.css?v=23" />
+    <link rel="stylesheet" href="../style.css?v=36" />
     <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
     <script data-manual src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-python.min.js"></script>
@@ -58,6 +58,15 @@
           pr +
           `</header>` +
           marked.parse(body);
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          const observer = new IntersectionObserver((entries) => {
+            for (const { target, isIntersecting } of entries) {
+              if (isIntersecting) target.play().catch(() => {});
+              else target.pause();
+            }
+          });
+          el.querySelectorAll(".motion-row video").forEach((video) => observer.observe(video));
+        }
         if (window.Prism?.languages.python) {
           // Prism's Python grammar only marks functions and classes at definition.
           Prism.languages.insertBefore("python", "operator", {

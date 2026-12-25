@@ -11,7 +11,29 @@ We recently added support for providing gradients to PyTorch; this feature is av
 
 Training reinforcement learning policies with first-order gradients has been shown to improve both convergence rates and asymptotic performance (see [SuperMimic](https://supermimic.github.io), [DiffNeuSim](https://diffneusim.neumove.org), [NablaMimic](https://sailab.ai/nablamimic/), [Short-Horizon Actor-Critic](https://arxiv.org/abs/2204.07137), and [Adaptive Horizon Actor-Critic](https://adaptive-horizon-actor-critic.github.io), to name a few).
 
-We've found gradient-based RL to be particularly performant for **motion imitation.** Here's a comparison of training a model to imitate a 2.5s clip of 5 m/s running: 
+We've found gradient-based RL to be particularly performant for **motion imitation.** Here are a few motions (retargeted from [MuscleMimic](https://github.com/amathislab/musclemimic)) we trained one policy to imitate using SAPO, all in under an hour: 
+
+<figure class="motion-comparison">
+<div class="motion-row">
+<div>
+<strong>Air kick → 360° twist</strong>
+<video width="840" height="540" style="--frame-width: 840; --frame-height: 436; --frame-y: 65%" muted loop playsinline preload="metadata" poster="../assets/imitation/kick.jpg" src="../assets/imitation/kick.mp4" aria-label="Air kick → 360° twist, reference and Policy"></video>
+<div class="motion-labels"><span>Reference</span><span>Policy</span></div>
+</div>
+<div>
+<strong>Dance → 180° turn</strong>
+<video width="1008" height="540" style="--frame-width: 1008; --frame-height: 404; --frame-y: 74%" muted loop playsinline preload="metadata" poster="../assets/imitation/dance.jpg" src="../assets/imitation/dance.mp4" aria-label="Dance → 180° turn, reference and Policy"></video>
+<div class="motion-labels"><span>Reference</span><span>Policy</span></div>
+</div>
+<div>
+<strong>Jump twist → stand</strong>
+<video width="840" height="540" style="--frame-width: 840; --frame-height: 460; --frame-y: 55%" muted loop playsinline preload="metadata" poster="../assets/imitation/jump.jpg" src="../assets/imitation/jump.mp4" aria-label="Jump twist → stand, reference and Policy"></video>
+<div class="motion-labels"><span>Reference</span><span>Policy</span></div>
+</div>
+</div>
+</figure>
+
+<!-- Here's a comparison of training a model to imitate a 2.5s clip of 5 m/s running:
 
 <figure>
 <div style="display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,20px)">
@@ -22,7 +44,7 @@ We've found gradient-based RL to be particularly performant for **motion imitati
 </div>
 </div>
 <figcaption style="font-size:14px;color:var(--muted);margin-top:12px">To compute the tracking score, we started the simulation from random possible starting frames and computed the mean reward for the rest of the clip. We then averaged these scores across all starts. For early terminations, we assigned a reward of zero to each remaining frame.</figcaption>
-</figure>
+</figure> -->
 
 Note that we haven't been able to use gradient-based RL to beat vanilla PPO on more "underspecified" tasks like the 100 m dash (yet!). *Perhaps the dense rewards from motion imitation provide more informative gradients?*  
 
